@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "AZIZ_GLS",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": [
+                "--dart-define=GOOGLE_PLACES_API_KEY=AIzaSyCJm85p9qW7V_POErTfp52-yR4kesCzL8A"
+            ]
+        }
+    ]
+}
