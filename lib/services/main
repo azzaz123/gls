@@ -17,6 +17,8 @@ import 'package:printing/printing.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'barcode_parser.dart';
 import 'data.dart' hide zones;
 const zones = {"Sierpes": ["San Fernando", "Plaza Puerta de Jerez", "Mariana de Pineda", "Avenida de la Constitución", "Joaquín Romero Murube", "Plaza del Triunfo", "Plaza Virgen de los Reyes", "Avenida Carlos V", "Avenida Portugal", "Avenida Ramón Carande", "Avenida el Cid", "Avenida la Borbolla", "Calle Alfonso de Cossio", "Calle Antonio Rodríguez Buzon", "Calle Ciudad de Ronda", "Calle Dean Miranda", "Calle Doctor Antonio Cortés Lladó", "Calle Doctor Gabriel Sánchez de la Cuesta", "Calle Doctor José María Bedoya", "Calle Doctor Ordóñez de la Barrera", "Calle Doctor Pedro de Castro", "Calle Fernando Villalón", "Calle Infanta Luisa de Orleans", "Calle Infante Carlos de Borbon", "Calle José María Osborne", "Calle Miguel Mañara", "Calle Palos de la Frontera", "Calle Roldána", "Calle San Gregorio", "Calle Santo Tomás", "Calle las Cruzadas", "Callejón Manuel Pacheco", "Plaza Aviador Ruiz de Alda", "Plaza Patio de Banderas", "Plaza San Sebastián", "Plaza de Santa Marta", "Plaza la Contratación", "Hernando Colón", "Florentín", "Cabo Noval", "Plaza de San Francisco", "Chicarreros", "Entre Cárceles", "Álvarez Quintero", "Chapineros", "Francos", "Pajaritos", "Argote de Molina", "Bamberg", "Madre Mercedes Trullás", "Calle Conteros", "Calle Francisco Bruna", "Calle Placentines", "Calle Rodríguez Zapata", "Calle SegoviaS", "Callejón Faisánes", "Cuesta del Rosario", "Luchana", "Huelva", "Lineros", "Herbolarios", "Alcaicería de la Loza", "Plaza Jesús de la Pasión", "Córdoba", "Villegas", "Plaza del Salvador", "Kiosco Plaza del Salvador – GLS", "Blanca de los Ríos", "Puente y Pellón", "Lagar", "Compañía", "Pasaje de Andreu", "Cedaceros", "Siete Revueltas", "Barreduela Capataz Luis León Vázquez", "Calle José Luis Luque", "Calle San Isidoro", "Calle Santillana", "Callejón Consuelo", "Callejón Empecinado", "Callejón Oropesa", "Pasaje Vila", "Plaza Encarnacion", "Sagasta", "General Polavieja", "Calle Rosario", "Jovellanos", "Sierpes", "Taller de Grabado – GLS", "Azofaifo", "Cerrajería", "Cuna", "Acetres", "Goyeneta", "Buiza y Mensaque", "Rivero", "Calle Almirante Bonifaz", "Calle Campana", "Calle Francisco de Pelsmaeker", "Calle Pedro Caravaca", "Calle Santa María de Gracia", "Calle Vargas Campos", "Callejón Almirante Torralva", "Callejón Monardes", "Callejón Moreno López", "Pasaje Maestro Gamez Laserna", "Judería", "Callejón del Agua", "Plaza de Alfaro", "Plaza de Santa Cruz", "Santa Teresa", "Lope de Rueda", "Jamerdana", "Mariscal", "Ximénez de Enciso", "Justino de Neve", "Plaza de Doña Elvira", "Gloria", "Pimienta", "Plaza de la Alianza", "Mateos Gago", "Ángeles", "Guzmán el Bueno", "Abades", "Fabiola", "Archeros", "Estrella", "Placentines, 2", "Alemanes", "Batihojas", "Avenida Cádiz", "Avenida Menéndez Pelayo", "Avenida Málaga", "Barreduela Canarios", "Barreduela Carlos Alonso", "Calle Abogada Aurora León", "Calle Antonio el Bailarin", "Calle Bartolomé de Medina", "Calle Cano y Cueto", "Calle Cardenal Carlos Amigo", "Calle Cardenal Sanz y Fores", "Calle Conde de Cifuentes", "Calle Cruces", "Calle Demetrio de los Ríos", "Calle Diego de Riaño", "Calle Don Remondo", "Calle Doncellas", "Calle Farnesio", "Calle General Ríos", "Calle Juan de Mata Carriazo", "Calle Manuel Bermudo Barrera", "Calle Manuel Rojas Marcos", "Calle Mesón del Moro", "Calle Mezquita", "Calle Nicolás Antonio", "Calle Otto Engelhardt", "Calle Puerta de la Carne", "Calle Rastro", "Calle Reinoso", "Calle Rodrigo Caro", "Calle Sanclemente", "Calle Santa María la Blanca", "Calle Susona", "Calle Verde", "Calle Vida", "Calle Virgen de la Alegría", "Calle Virgen de la Sierra", "Callejón Dos Hermanas", "Jardín Murillo", "Paseo Catalina de Ribera", "Plaza Alcaldesa Soledad Becerril", "Plaza Bombreros del Toro y Rivero", "Plaza Curtidores", "Plaza Escuela de Cristo", "Plaza Refinadores", "Plaza Venerables", "Aire", "Mármoles", "Madre de Dios", "Levíes", "Águilas", "Jesús de las Tres Caídas", "Augusto Plasencia", "Cabeza del Rey Don Pedro", "Don Alonso el Sabio", "Boteros", "Almirante Hoyos", "Alhóndiga", "Plaza del Buen Suceso", "Pérez Galdós", "Golfo", "Plaza de la Alfalfa", "Kiosco Alfalfa – GLS", "Corral del Rey", "Calle Alfalfa", "Calle Candilejo", "Calle Conde de Ibarra", "Calle Céspedes", "Calle Escarpin", "Calle Espronceda", "Calle Federico Rubio", "Calle Guardamino", "Calle Imagen", "Calle Mercedes de Velilla", "Calle Morería", "Calle Muñoz y Pabon", "Calle Ortiz de Zuñiga", "Calle Padre Luis María Llop", "Calle Perla", "Calle Rafael González Serna", "Calle Sales y Ferre", "Calle San Bartolomé", "Calle San José", "Calle San Juan", "Calle Virgenes", "Calle Ángel María Camacho", "Callejón Amistad", "Callejón Celinda", "Callejón Diamela", "Callejón Gandesa", "Plaza Mercedarias", "Plaza Nuestro Padre Jesús de la Salud", "Plaza Pescaderia", "Plaza Ramón Ybarra Llosent", "Odreros"]};
 
@@ -1338,6 +1340,92 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('No se pudo leer la etiqueta: $e')));
    }
  }
+ Future<void> scanBarcodeAddress() async {
+   if(!mounted)return;
+   final scannerController=MobileScannerController(
+     detectionSpeed:DetectionSpeed.noDuplicates,
+   );
+   var processing=false;
+   String? lastInvalidRaw;
+   try{
+     final address=await showDialog<String>(
+       context:context,
+       barrierDismissible:false,
+       builder:(dialogContext)=>Dialog.fullscreen(
+         child:Stack(children:[
+           MobileScanner(
+             controller:scannerController,
+             onDetect:(capture){
+               if(processing)return;
+               for(final barcode in capture.barcodes){
+                 final raw=barcode.rawValue?.trim();
+                 if(raw==null||raw.isEmpty)continue;
+                 // Del código solo se conserva la dirección; no se guarda
+                 // nombre, teléfono, destinatario ni número de seguimiento.
+                 final parsed=BarcodeParser.extractFromBarcode(raw);
+                 final detectedAddress=parsed==null
+                   ? null
+                   : [parsed.direccion.trim(),parsed.ciudad.trim()]
+                       .where((part)=>part.isNotEmpty)
+                       .join(', ');
+                 if(detectedAddress!=null&&detectedAddress.isNotEmpty){
+                   processing=true;
+                   Navigator.of(dialogContext).pop(detectedAddress);
+                   return;
+                 }
+                 if(lastInvalidRaw!=raw){
+                   lastInvalidRaw=raw;
+                   ScaffoldMessenger.of(context).showSnackBar(
+                     const SnackBar(content:Text('El código leído no contiene una dirección GLS reconocible.')),
+                   );
+                 }
+               }
+             },
+           ),
+           Positioned(
+             top:MediaQuery.of(dialogContext).padding.top+12,
+             left:12,
+             right:12,
+             child:Row(children:[
+               IconButton(
+                 onPressed:()=>Navigator.of(dialogContext).pop(),
+                 icon:const Icon(Icons.close,color:Colors.white),
+                 style:IconButton.styleFrom(backgroundColor:Colors.black54),
+                 tooltip:'Cerrar lector',
+               ),
+               const Expanded(
+                 child:Text(
+                   'Escanear código de barras',
+                   textAlign:TextAlign.center,
+                   style:TextStyle(color:Colors.white,fontSize:17,fontWeight:FontWeight.bold),
+                 ),
+               ),
+               const SizedBox(width:48),
+             ]),
+           ),
+           Positioned(
+             left:24,right:24,bottom:MediaQuery.of(dialogContext).padding.bottom+28,
+             child:const Text(
+               'Enfoca el código de barras de la etiqueta. Solo se utilizará la dirección.',
+               textAlign:TextAlign.center,
+               style:TextStyle(color:Colors.white,fontSize:14,shadows:[Shadow(color:Colors.black87,blurRadius:6)]),
+             ),
+           ),
+         ]),
+       ),
+     );
+     if(!mounted||address==null||address.trim().isEmpty)return;
+     await confirmScannedAddress(address);
+   }catch(e){
+     if(mounted){
+       ScaffoldMessenger.of(context).showSnackBar(
+         SnackBar(content:Text('No se pudo leer el código de barras: $e')),
+       );
+     }
+   }finally{
+     await scannerController.dispose();
+   }
+ }
  Future<void> confirmScannedAddress(String detected) async {
    final addressController=TextEditingController(text:detected);
    final countController=TextEditingController(text:'1');
@@ -1694,7 +1782,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
    if(extra.any(visible))zone('Otras direcciones',extra,3);
    return Column(children:[
      Container(color:const Color(0xff003b80),padding:const EdgeInsets.symmetric(horizontal:16,vertical:10),child:Row(children:[Expanded(child:Text('$total paquetes',style:const TextStyle(color:Colors.white,fontSize:20,fontWeight:FontWeight.bold))),Text('$active paradas',style:const TextStyle(color:Colors.white,fontSize:15))])),
-     Padding(padding:const EdgeInsets.fromLTRB(10,8,10,4),child:TextField(controller:searchController,onChanged:(v)=>setState(()=>query=v.trim().toLowerCase()),decoration:InputDecoration(isDense:true,prefixIcon:const Icon(Icons.search),hintText:'Buscar calle, portal o comercio',suffixIcon:IconButton(onPressed:(){searchController.clear();setState(()=>query='');},icon:const Icon(Icons.clear)),border:const OutlineInputBorder()))),
+     Padding(padding:const EdgeInsets.fromLTRB(10,8,10,4),child:TextField(controller:searchController,onChanged:(v)=>setState(()=>query=v.trim().toLowerCase()),decoration:InputDecoration(isDense:true,prefixIcon:const Icon(Icons.search),hintText:'Buscar calle, portal o comercio',suffixIcon:Row(mainAxisSize:MainAxisSize.min,children:[IconButton(tooltip:'Leer código de barras',onPressed:scanBarcodeAddress,icon:const Icon(Icons.qr_code_scanner,color:Color(0xff003b80))),IconButton(tooltip:'Borrar búsqueda',onPressed:(){searchController.clear();setState(()=>query='');},icon:const Icon(Icons.clear))]),border:const OutlineInputBorder()))),
      Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:Row(children:[ChoiceChip(label:const Text('Todas'),selected:!pendingOnly,onSelected:(_)=>setState(()=>pendingOnly=false)),const SizedBox(width:6),ChoiceChip(label:const Text('Pendientes'),selected:pendingOnly,onSelected:(_)=>setState(()=>pendingOnly=true)),const Spacer(),IconButton(tooltip:'Plegar zonas',onPressed:()=>setState(()=>collapsed.addAll([...zones.keys,'Otras direcciones'])),icon:const Icon(Icons.unfold_less)),IconButton(tooltip:'Desplegar zonas',onPressed:()=>setState(()=>collapsed.clear()),icon:const Icon(Icons.unfold_more))])),
      Padding(padding:const EdgeInsets.symmetric(horizontal:10),child:Row(children:[Expanded(child:TextField(controller:customController,decoration:const InputDecoration(hintText:'Añadir calle y portal (CP opcional)',isDense:true),onSubmitted:(_){addDirect(customController.text);customController.clear();})),IconButton(onPressed:scanAddressLabel,icon:const Icon(Icons.document_scanner_outlined,color:Color(0xff003b80)),tooltip:'Escanear etiqueta de cualquier empresa'),IconButton(onPressed:(){addDirect(customController.text);customController.clear();},icon:const Icon(Icons.add_circle_outline),tooltip:'Añadir dirección')])),
      Expanded(child:ListView.builder(itemCount:rows.length,itemBuilder:(context,i)=>rows[i]())),
